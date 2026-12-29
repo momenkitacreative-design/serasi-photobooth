@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Script from "next/script";
 export default function Home() {
   const [booking, setBooking] = useState({
   nama: "",
@@ -10,7 +11,8 @@ export default function Home() {
   paket: "",
   catatan: "",
 });
-  
+
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const handleBooking = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const pesan = `Halo Serasi Photobooth, saya ingin melakukan booking.
@@ -28,511 +30,904 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#252525]">
-      <nav className="flex items-center justify-between px-8 py-6 md:px-16">
-        <h1 className="text-2xl font-semibold tracking-widest">
-          <img
-            src="/logo-serasi.png"
-            alt="Logo Serasi"
-            className="h-25 w-auto object-contain"
-          />
-        </h1>
+      
+      {/* HEADER */}
+      <header className="border-b border-stone-100 bg-white">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-12">
+          <a href="#" aria-label="Serasi Photobooth - Beranda">
+            <img
+              src="/logo-serasi.png"
+              alt="Serasi Photobooth"
+              className="h-16 w-auto object-contain"
+            />
+          </a>
 
-        <div className="hidden items-center gap-8 text-sm md:flex">
-          <a href="#" className="hover:text-stone-500">Beranda</a>
-          <a href="#paket" className="hover:text-stone-500">Paket</a>
-          <a href="#galeri" className="hover:text-stone-500">Galeri</a>
-          <a href="#tentang" className="hover:text-stone-500">Tentang Kami</a>
-          <a href="#kontak" className="hover:text-stone-500">Kontak</a>
-          <a href="#booking" className="hover:text-stone-500">Booking</a>
+          <div className="hidden items-center gap-8 text-[10px] tracking-[0.2em] md:flex">
+            <a href="#" className="hover:text-stone-400">HOME</a>
+            <a href="#paket" className="hover:text-stone-400">PACKAGES</a>
+            <a href="#galeri" className="hover:text-stone-400">GALLERY</a>
+            <a href="#tentang" className="hover:text-stone-400">ABOUT</a>
+            <a href="#booking" className="border border-stone-800 px-5 py-3 transition hover:bg-stone-900 hover:text-white">
+              BOOK NOW
+            </a>
+          </div>
+        </nav>
+
+        {/* NAVIGASI MOBILE */}
+        <div className="flex justify-center gap-5 overflow-x-auto border-t border-stone-100 px-4 py-4 text-[10px] tracking-widest md:hidden">
+          <a href="#">HOME</a>
+          <a href="#paket">PACKAGES</a>
+          <a href="#galeri">GALLERY</a>
+          <a href="#tentang">ABOUT</a>
+          <a href="#booking">BOOKING</a>
         </div>
-      </nav> 
+      </header>
 
+      {/* HERO EDITORIAL */}
+      <section className="bg-white px-6 pb-16 pt-10 md:px-12 md:pb-24 md:pt-14">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-6 text-center">
+            <p className="text-[10px] tracking-[0.4em] text-stone-400 md:text-xs">
+              PHOTOGRAPHY · MOMENTS · MEMORIES
+            </p>
+          </div>
 
-      {/* NAVIGASI MOBILE */}
-      <div className="flex flex-wrap justify-center gap-x-5 gap-y-4 border-t border-stone-200 px-5 py-5 text-xs md:hidden">
-        <a href="#" className="hover:text-stone-500">Beranda</a>
-        <a href="#paket" className="hover:text-stone-500">Paket</a>
-        <a href="#galeri" className="hover:text-stone-500">Galeri</a>
-        <a href="#tentang" className="hover:text-stone-500">Tentang Kami</a>
-        <a href="#kontak" className="hover:text-stone-500">Kontak</a>
-        <a href="#booking" className="hover:text-stone-500">Booking</a>
-      </div>
+          {/* HERO IMAGE */}
+          <div className="relative mt-6 h-[420px] w-full overflow-hidden md:h-[620px]">
+            <img
+              src="/hero/serasi-hero.png"
+              alt="Serasi Photobooth"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
 
+            {/* OVERLAY */}
+            <div className="absolute inset-0 bg-black/35" />
 
-      <section className="flex min-h-[80vh] flex-col items-center justify-center px-6 text-center">
-        <p className="mb-6 text-xs tracking-[0.4em] text-stone-500">
-          MAKE IT SERASI
-        </p>
+            {/* HERO TEXT */}
+            <div className="absolute bottom-10 left-6 right-6 z-10 md:bottom-20 md:left-16 md:right-auto md:max-w-2xl">
+              <p className="text-[10px] tracking-[0.4em] text-white/80">
+                SERASI PHOTOBOOTH · BALI
+              </p>
 
-        <h2 className="max-w-3xl text-5xl font-light leading-tight md:text-7xl">
-          Abadikan Momen,
-          <br />
-          Ciptakan Kenangan.
-        </h2>
+              <h1 className="mt-5 font-serif text-4xl leading-tight text-white md:text-6xl">
+                Every Moment,
+                <br />
+                Beautifully Remembered.
+              </h1>
 
-        <p className="mt-6 max-w-lg text-sm leading-7 text-stone-500">
-          Make every moment memorable with
-          Serasi Photobooth.
-        </p>
+              <p className="mt-5 max-w-md text-sm leading-7 text-white/80">
+                Capturing the beauty of your most meaningful moments.
+              </p>
 
-        <a
-          href="#paket"
-          className="mt-10 border border-[#252525] px-10 py-4 text-xs tracking-widest transition hover:bg-[#252525] hover:text-white"
-        >
-          EXPLORE OUR PACKAGES
-        </a>
+              <a
+                href="#paket"
+                className="mt-7 inline-block border border-white px-7 py-4 text-[10px] tracking-[0.2em] text-white transition hover:bg-white hover:text-black"
+              >
+                EXPLORE OUR PACKAGES ↗
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-6 flex items-center justify-between text-[9px] tracking-[0.2em] text-stone-400">
+            <span>MAKE IT SERASI</span>
+            <span>DENPASAR · BALI</span>
+          </div>
+        </div>
       </section>
 
-      <section id="paket" className="px-8 py-24 md:px-16">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-16 text-center">
-            <p className="mb-4 text-xs tracking-[0.4em] text-stone-500">
-              LAYANAN KAMI
+
+      {/* EXPERIENCE */}
+      <section className="bg-[#f8f8f6] px-6 py-16 md:px-12 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2 md:gap-24">
+          <div>
+            <p className="text-[10px] tracking-[0.4em] text-stone-400">
+              THE SERASI EXPERIENCE
             </p>
 
-            <h2 className="text-4xl font-light md:text-5xl">
-              Pilihan Layanan
+            <h2 className="mt-7 font-serif text-4xl leading-tight text-stone-900 md:text-6xl">
+              More Than Just
+              <br />
+              A Photograph.
             </h2>
-
-            <p className="mt-5 text-sm text-stone-500">
-              Temukan pengalaman photobooth yang sesuai dengan acara Anda.
-            </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="group border border-stone-200 bg-[#fffefa] p-10 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
-              <span className="text-xs tracking-[0.3em] text-stone-400">
-                01 — DIGITAL
-              </span>
+          <div>
+            <p className="text-sm leading-8 text-stone-600 md:text-base">
+              Setiap perayaan memiliki cerita, tawa, dan momen
+              yang layak dikenang. Serasi Photobooth hadir untuk
+              menjadikan setiap momen tersebut lebih istimewa.
+            </p>
 
-              <h3 className="mt-5 text-2xl font-light tracking-wide">
-                File Only
-              </h3>
+            <p className="mt-6 text-sm leading-8 text-stone-600 md:text-base">
+              Dengan pengalaman photobooth yang elegan,
+              kami membantu Anda dan para tamu membawa pulang
+              kenangan indah dari setiap perayaan.
+            </p>
 
-              <div className="mx-auto my-6 h-px w-12 bg-stone-300"></div>
+            <p className="mt-8 text-[10px] tracking-[0.3em] text-stone-400">
+              SIMPLE MOMENTS. LASTING MEMORIES.
+            </p>
+          </div>
+        </div>
+      </section>
 
-              <p className="text-sm leading-7 text-stone-500">
-                Abadikan setiap momen melalui hasil foto digital
-                yang dapat Anda simpan dan bagikan.
+      {/* OUR COMMITMENT */}
+      <section className="bg-white px-6 py-14 md:px-12 md:py-20">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="grid gap-12 md:grid-cols-3 md:gap-20">
+
+            <div className="md:sticky md:top-24 md:self-start">
+              <p className="text-[10px] tracking-[0.4em] text-stone-400">
+                THE SERASI STANDARD
               </p>
-                <a
-                  href="#detail-file-only"
-                  className="mt-8 inline-block border border-stone-300 px-8 py-3 text-xs tracking-[0.2em] transition-all duration-300 hover:bg-[#252525] hover:text-white"
-                >
-                  LIHAT PAKET
-                </a>
+
+              <h2 className="mt-6 font-serif text-5xl leading-tight text-stone-900 md:text-6xl">
+                Our
+                <br />
+                Commitment.
+              </h2>
+
+              <p className="mt-6 text-sm leading-7 text-stone-500">
+                A better experience, backed by our promises.
+                Setiap detail kami persiapkan untuk memberikan
+                pengalaman terbaik bagi Anda.
+              </p>
+
+              <p className="mt-10 text-[10px] tracking-[0.3em] text-stone-400">
+                MAKE IT SERASI.
+              </p>
             </div>
 
-          <div className="group border border-stone-200 bg-[#fffefa] p-10 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
-            <span className="text-xs tracking-[0.3em] text-stone-400">
-              02 — PRINT
-            </span>
+            <div className="grid gap-x-10 md:col-span-2 sm:grid-cols-2">
 
-            <h3 className="mt-5 text-2xl font-light tracking-wide">
-              Photo Print
-            </h3>
+              {[
+                { n: "01", title: "Unlimited Retakes", desc: "Garansi foto ulang sepuasnya." },
+                { n: "02", title: "100% Money Back", desc: "Garansi pengembalian 100% uang apabila tim kami tidak hadir." },
+                { n: "03", title: "100-Year Prints", desc: "Kertas foto berkualitas untuk menjaga kenangan dalam jangka panjang." },
+                { n: "04", title: "Lifetime Files", desc: "Garansi file foto seumur hidup." },
+                { n: "05", title: "Premium Photo Paper", desc: "Kertas foto original berkualitas dengan klaim tahan air, tahan api, dan anti-lembap." },
+                { n: "06", title: "Exceptional Quality", desc: "Hasil foto dengan cahaya merata, jernih, dan tajam." },
+                { n: "07", title: "Friendly Service", desc: "Pelayanan yang mudah, cepat, dan ramah." },
+                { n: "08", title: "Advanced Equipment", desc: "Peralatan photobooth modern yang praktis dan cepat." }
+              ].map((item) => (
+                <div
+                  key={item.n}
+                  className="border-t border-stone-200 py-7 transition-colors duration-300 hover:border-stone-500"
+                >
+                  <p className="text-[10px] tracking-widest text-stone-400">
+                    {item.n} / SERASI
+                  </p>
 
-            <div className="mx-auto my-6 h-px w-12 bg-stone-300"></div>
+                  <h3 className="mt-4 font-serif text-xl text-stone-900">
+                    {item.title}
+                  </h3>
 
-            <p className="text-sm leading-7 text-stone-500">
-              Nikmati pengalaman photobooth dengan foto cetak
-              sebagai kenangan istimewa dari acara Anda.
+                  <p className="mt-3 text-xs leading-6 text-stone-500">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+
+            </div>
+          </div>
+
+          <p className="mt-16 border-t border-stone-200 pt-8 text-center text-[10px] tracking-[0.3em] text-stone-400">
+            YOUR MOMENTS DESERVE THE BEST.
+          </p>
+
+        </div>
+      </section>
+      
+      {/* OUR CLIENTS */}
+      <section className="bg-white px-6 py-14 md:px-12 md:py-20">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mb-16 text-center">
+            <p className="text-[10px] tracking-[0.4em] text-stone-400">
+              OUR CLIENTS
             </p>
-                <a
-                  href="#detail-photo-print"
-                  className="mt-8 inline-block border border-stone-300 px-8 py-3 text-xs tracking-[0.2em] transition-all duration-300 hover:bg-[#252525] hover:text-white"
-                >
-                  LIHAT PAKET
-                </a>
+
+            <h2 className="mt-5 font-serif text-4xl text-stone-900 md:text-6xl">
+              500+ Vendors & Clients
+            </h2>
+
+            <p className="mt-4 text-sm text-stone-500">
+              Have Trusted Our Services.
+            </p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    {/* DETAIL FILE ONLY */}
-    <section
-      id="detail-file-only"
-      className="bg-[#fffefa] px-6 py-24"
-    >
-      <div className="mx-auto max-w-5xl">
+          <div className="grid grid-cols-2 items-center gap-x-8 gap-y-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
 
-        <div className="mb-12 text-center">
-          <span className="text-xs tracking-[0.3em] text-stone-400">
-            OUR PACKAGES
-          </span>
-
-          <h2 className="mt-4 text-3xl font-light tracking-wide">
-            File Only
-          </h2>
-
-          <p className="mt-4 text-sm text-stone-500">
-            Paket photobooth dengan hasil foto digital.
-          </p>
-          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {[
-              { duration: "4 Jam", price: "Rp1.400.000" },
-              { duration: "5 Jam", price: "Rp1.600.000" },
-              { duration: "6 Jam", price: "Rp1.850.000" },
-              { duration: "7 Jam", price: "Rp2.100.000" },
-              { duration: "8 Jam", price: "Rp2.350.000" },
-              { duration: "9 Jam", price: "Rp2.600.000" },
-              { duration: "10 Jam", price: "Rp2.850.000" },
-            ].map((item) => (
+            {Array.from({ length: 20 }, (_, i) => (
               <div
-                key={item.duration}
-                className="group flex h-full flex-col border border-stone-200 bg-[#fffefa] p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg"
+                key={i}
+                className="flex h-20 items-center justify-center"
               >
-                <span className="text-sm text-stone-500">
-                  {item.duration}
-                </span>
-
-                <span className="mt-3 text-lg font-medium">
-                  {item.price}
-                </span>
-
-                <a
-                  href={`https://wa.me/6282339706925?text=${encodeURIComponent(
-                    `Halo Serasi Photobooth, saya tertarik dengan paket File Only ${item.duration} dengan harga ${item.price}. Apakah tanggal acara saya masih tersedia?`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-block self-start border border-stone-300 px-6 py-3 text-xs tracking-widest transition-all duration-300 hover:bg-[#252525] hover:text-white"
-                >
-                  BOOKING VIA WHATSAPP
-                </a>
+                <img
+                  src={`/clients/client-${String(i + 1).padStart(2, "0")}.png`}
+                  alt={`Serasi Client ${i + 1}`}
+                  className="max-h-14 max-w-[85%] object-contain opacity-80 transition-all duration-300 hover:opacity-100"
+                />
               </div>
             ))}
+
           </div>
-        </div>
-        <div className="mt-10 border-t border-stone-200 pt-8 text-center">
-          <p className="text-sm text-stone-500">
-            Free transport untuk area Denpasar.
+
+          <p className="mt-16 text-center text-[10px] tracking-[0.3em] text-stone-400">
+            A TRUSTED PARTNER FOR EVERY CELEBRATION.
           </p>
 
-          <p className="mt-2 text-xs text-stone-400">
-            Untuk area di luar Denpasar, biaya transportasi
-            akan diinformasikan melalui WhatsApp.
-          </p>
         </div>
-      </div>
-    </section>
-
-    {/* DETAIL PHOTO PRINT */}
-    <section
-      id="detail-photo-print"
-      className="bg-[#faf9f6] px-6 py-24"
-    >
-      <div className="mx-auto max-w-5xl">
+      </section>
+    
+    {/* GOOGLE REVIEWS */}
+    <section className="bg-[#faf9f7] px-6 py-14 md:px-12 md:py-20">
+      <div className="mx-auto max-w-7xl">
 
         <div className="mb-12 text-center">
-          <span className="text-xs tracking-[0.3em] text-stone-400">
-            OUR PACKAGES
-          </span>
+          <p className="text-[10px] tracking-[0.4em] text-stone-400">
+            KIND WORDS FROM OUR CLIENTS
+          </p>
 
-          <h2 className="mt-4 text-3xl font-light tracking-wide">
-            Photo Print
+          <h2 className="mt-5 font-serif text-4xl text-stone-900 md:text-6xl">
+            What Our Clients Say.
           </h2>
 
-          <p className="mt-4 text-sm text-stone-500">
-            Paket photobooth dengan hasil foto cetak
-            sebagai kenangan istimewa.
-          </p>
-          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {[
-              { print: "100 Print", duration: "Maks. 4 Jam", price: "Rp2.350.000" },
-              { print: "150 Print", duration: "Maks. 5 Jam", price: "Rp2.800.000" },
-              { print: "200 Print", duration: "Maks. 6 Jam", price: "Rp3.300.000" },
-              { print: "200 Print", duration: "Maks. 7 Jam", price: "Rp3.600.000" },
-              { print: "300 Print", duration: "Maks. 8 Jam", price: "Rp4.250.000" },
-              { print: "300 Print", duration: "Maks. 9 Jam", price: "Rp4.550.000" },
-              { print: "400 Print", duration: "Maks. 10 Jam", price: "Rp5.200.000" },
-            ].map((item, index) => (
-              <div
-                key={item.duration}
-                className="group flex h-full flex-col border border-stone-200 bg-[#fffefa] p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <span className="text-sm text-stone-500">
-                  {item.duration}
-                </span>
-
-                <span className="mt-3 text-lg font-medium">
-                  {item.price}
-                </span>
-
-                <a
-                  href={`https://wa.me/6282339706925?text=${encodeURIComponent(
-                    `Halo Serasi Photobooth, saya tertarik dengan paket Photo Print ${item.print}, durasi ${item.duration}, dengan harga ${item.price}. Apakah tanggal acara saya masih tersedia?`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-block self-start border border-stone-300 px-6 py-3 text-xs tracking-widest transition-all duration-300 hover:bg-[#252525] hover:text-white"
-                >
-                  BOOKING VIA WHATSAPP
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="mt-10 border-t border-stone-200 pt-8 text-center">
-          <p className="text-sm text-stone-500">
-            Free transport untuk area Denpasar.
-          </p>
-
-          <p className="mt-2 text-xs text-stone-400">
-            Untuk area di luar Denpasar, biaya transportasi
-            akan diinformasikan melalui WhatsApp.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="galeri" className="bg-white px-8 py-24 md:px-16">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-16 text-center">
-          <p className="mb-4 text-xs tracking-[0.4em] text-stone-500">
-            MOMEN BERSAMA SERASI
-          </p>
-
-          <h2 className="text-4xl font-light md:text-5xl">
-            Galeri Kami
-          </h2>
-
-          <p className="mt-5 text-sm text-stone-500">
-            Beberapa momen istimewa yang telah kami abadikan.
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-stone-500">
+            Discover the experiences and stories shared by
+            those who have celebrated with Serasi Photobooth.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          <img src="/gallery/serasi-01.jpg" alt="Photobooth Serasi 1" className="h-64 w-full object-cover" />
-          <img src="/gallery/serasi-02.jpg" alt="Photobooth Serasi 2" className="h-64 w-full object-cover" />
-          <img src="/gallery/serasi-03.jpg" alt="Photobooth Serasi 3" className="h-64 w-full object-cover" />
-          <img src="/gallery/serasi-04.jpg" alt="Photobooth Serasi 4" className="h-64 w-full object-cover" />
+        <div className="mx-auto max-w-6xl overflow-hidden">
+          <div
+            className="sk-ww-google-reviews"
+            data-embed-id="25738113"
+          ></div>
+
+          <Script
+            src="https://widgets.sociablekit.com/google-reviews/widget.js"
+            strategy="lazyOnload"
+          />
         </div>
-      </div>
-    </section>
-    <section id="tentang" className="bg-[#f5f3ef] px-8 py-24 md:px-16">
-      <div className="mx-auto max-w-3xl text-center">
-        <p className="mb-5 text-xs tracking-[0.4em] text-stone-500">
-          CERITA KAMI
-        </p>
 
-        <h2 className="text-4xl font-light md:text-5xl">
-          Tentang Serasi
-        </h2>
+        <div className="mt-10 text-center">
+          <a
+            href="https://maps.app.goo.gl/fJCaJoJGEE9DAzS9A"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block border border-stone-300 px-9 py-4 text-[10px] tracking-[0.25em] text-stone-700 transition duration-300 hover:border-stone-900 hover:bg-stone-900 hover:text-white"
+          >
+            READ MORE REVIEWS ↗
+          </a>
+        </div>
 
-        <p className="mt-10 text-base leading-8 text-stone-600">
-          Serasi Photobooth hadir untuk mengabadikan setiap momen
-          istimewa melalui pengalaman fotografi yang berkesan.
-          Dengan sentuhan sederhana dan elegan, kami percaya
-          setiap momen memiliki cerita yang layak dikenang.
-        </p>
-
-        <p className="mt-8 text-xs tracking-[0.3em] text-stone-500">
-          MAKE IT SERASI
-        </p>
-      </div>
-    </section>
-
-    <section id="kontak" className="bg-[#252525] px-8 py-24 text-center text-white">
-      <div className="mx-auto max-w-2xl">
-        <p className="mb-5 text-xs tracking-[0.4em] text-stone-400">
-          LET'S CREATE MEMORIES
-        </p>
-
-        <h2 className="text-4xl font-light md:text-5xl">
-          Jadikan Momen Anda Lebih Berkesan
-        </h2>
-
-        <p className="mt-6 text-sm leading-7 text-stone-300">
-          Ceritakan acara istimewa Anda kepada kami.
-          Kami siap membantu menghadirkan pengalaman photobooth
-          yang sesuai dengan kebutuhan Anda.
-        </p>
-
-        <a
-          href="https://wa.me/6282339706925"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-10 inline-block border border-white px-10 py-4 text-xs tracking-widest transition hover:bg-white hover:text-black"
-        >
-          HUBUNGI KAMI
-        </a>
       </div>
     </section>
     
-    {/* FORM BOOKING */}
-    <section id="booking" className="bg-[#faf9f6] px-6 py-24">
-      <div className="mx-auto max-w-3xl">
+    {/* PACKAGES INTRODUCTION */}
+    <section id="paket" className="bg-[#f8f8f6] px-6 py-16 md:px-12 md:py-20">
+      <div className="mx-auto max-w-7xl">
 
-        <div className="mb-12 text-center">
-          <p className="text-xs tracking-[0.4em] text-stone-500">
-            RESERVATION
+        <div className="text-center">
+          <p className="text-[10px] tracking-[0.4em] text-stone-400">
+            DISCOVER OUR SERVICES
           </p>
 
-          <h2 className="mt-4 text-4xl font-light">
-            Booking Serasi
+          <h2 className="mt-6 font-serif text-5xl text-stone-900 md:text-7xl">
+            The Experience.
           </h2>
 
-          <p className="mt-5 text-sm text-stone-500">
-            Ceritakan detail acara Anda kepada kami.
+          <p className="mx-auto mt-6 max-w-lg text-sm leading-7 text-stone-500">
+            Setiap momen memiliki cerita. Pilih pengalaman
+            photobooth yang paling sesuai untuk perayaan Anda.
           </p>
         </div>
-        {/* KODE NAMA LENGKAP TARUH DI SINI */}
-        <form onSubmit={handleBooking} className="mt-10">
-          <div className="mt-10">
-              <label className="mb-2 block text-sm text-stone-600">
-                Nama Lengkap
-              </label>
 
-              <input
-                type="text"
-                placeholder="Masukkan nama lengkap Anda"
-                value={booking.nama}
-                onChange={(e) =>
-                  setBooking({ ...booking, nama: e.target.value })
-                }
-                required
-                className="w-full border border-stone-300 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#252525]"
-              />
-        </div>
-        <div className="mt-6">
-          <label className="mb-2 block text-sm text-stone-600">
-            Nomor WhatsApp
-          </label>
+        <div className="mt-20 grid gap-12 md:grid-cols-2 md:gap-16">
 
-          <input
-            type="tel"
-            placeholder="Contoh: 082233445566"
-            value={booking.whatsapp}
-            onChange={(e) =>
-              setBooking({ ...booking, whatsapp: e.target.value })
-            }
-            required
-            className="w-full border border-stone-300 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#252525]"
-          />
-        </div>
-        <div className="mt-6">
-          <label className="mb-2 block text-sm text-stone-600">
-            Jenis Acara
-          </label>
+          {/* FILE ONLY */}
+          <div className="border-t border-stone-300 pt-8">
+            <p className="text-[10px] tracking-[0.3em] text-stone-400">
+              01 / DIGITAL EXPERIENCE
+            </p>
 
-          <select
-            value={booking.jenisAcara}
-            onChange={(e) =>
-              setBooking({ ...booking, jenisAcara: e.target.value })
-            }
-            required
-            className="w-full border border-stone-300 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#252525]"
-          >
-            <option value="">Pilih jenis acara</option>
-            <option value="Wedding">Wedding</option>
-            <option value="Engagement">Engagement</option>
-            <option value="Birthday">Birthday</option>
-            <option value="Corporate Event">Corporate Event</option>
-            <option value="Graduation">Graduation</option>
-            <option value="Other">Lainnya</option>
-          </select>
-        </div>
-        <div className="mt-6">
-          <label className="mb-2 block text-sm text-stone-600">
-            Tanggal Acara
-          </label>
+            <h3 className="mt-6 font-serif text-4xl text-stone-900 md:text-5xl">
+              File Only
+            </h3>
 
-          <input
-            type="date"
-            value={booking.tanggal}
-            onChange={(e) =>
-              setBooking({ ...booking, tanggal: e.target.value })
-            }
-            required
-            className="w-full border border-stone-300 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#252525]"
-          />
-        </div>
-        <div className="mt-6">
-          <label className="mb-2 block text-sm text-stone-600">
-            Lokasi Acara
-          </label>
+            <p className="mt-5 max-w-md text-sm leading-7 text-stone-500">
+              Simpan setiap momen dalam bentuk foto digital.
+              Praktis untuk dikenang, dibagikan, dan disimpan
+              bersama orang-orang tersayang.
+            </p>
 
-          <input
-            type="text"
-            placeholder="Contoh: The Trans Resort Bali, Seminyak"
-            value={booking.lokasi}
-            onChange={(e) =>
-              setBooking({ ...booking, lokasi: e.target.value })
-            }
-            required
-            className="w-full border border-stone-300 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#252525]"
-          />
-        </div>
-        <div className="mt-6">
-          <label className="mb-2 block text-sm text-stone-600">
-            Pilihan Paket
-          </label>
+            <a
+              href="#detail-file-only"
+              className="mt-9 inline-flex items-center gap-4 border-b border-stone-800 pb-3 text-[10px] tracking-[0.2em] transition hover:gap-7"
+            >
+              EXPLORE FILE ONLY
+              <span>→</span>
+            </a>
+          </div>
 
-          <select
-            value={booking.paket}
-            onChange={(e) =>
-              setBooking({ ...booking, paket: e.target.value })
-            }
-            required
-            className="w-full border border-stone-300 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#252525]"
-          >
-            <option value="">Pilih paket photobooth</option>
-            <option value="File Only">File Only</option>
-            <option value="Photo Print">Photo Print</option>
-          </select>
-        </div>
-        <div className="mt-6">
-          <label className="mb-2 block text-sm text-stone-600">
-            Catatan Tambahan
-          </label>
+          {/* PHOTO PRINT */}
+          <div className="border-t border-stone-300 pt-8">
+            <p className="text-[10px] tracking-[0.3em] text-stone-400">
+              02 / PRINTED EXPERIENCE
+            </p>
 
-          <textarea
-            rows={4}
-            placeholder="Tuliskan kebutuhan atau permintaan khusus Anda..."
-            value={booking.catatan}
-            onChange={(e) =>
-              setBooking({ ...booking, catatan: e.target.value })
-            }
-            className="w-full border border-stone-300 bg-white px-4 py-4 text-sm outline-none transition focus:border-[#252525]"
-          />
+            <h3 className="mt-6 font-serif text-4xl text-stone-900 md:text-5xl">
+              Photo Print
+            </h3>
+
+            <p className="mt-5 max-w-md text-sm leading-7 text-stone-500">
+              Hadirkan kenangan yang bisa dibawa pulang.
+              Foto cetak menjadi cara istimewa untuk menyimpan
+              cerita dari setiap perayaan.
+            </p>
+
+            <a
+              href="#detail-photo-print"
+              className="mt-9 inline-flex items-center gap-4 border-b border-stone-800 pb-3 text-[10px] tracking-[0.2em] transition hover:gap-7"
+            >
+              EXPLORE PHOTO PRINT
+              <span>→</span>
+            </a>
+          </div>
+
         </div>
-          <button
-            type="submit"
-            className="mt-8 w-full bg-[#252525] px-8 py-4 text-xs tracking-[0.2em] text-white transition hover:bg-stone-700"
-          >
-            KIRIM BOOKING VIA WHATSAPP
-          </button>
-        </form>
       </div>
     </section>
-    <footer className="bg-[#252525] text-white px-6 py-12">
-      <div className="max-w-6xl mx-auto flex flex-col items-center text-center gap-5">
-        <img
-          src="/logo-serasi.png"
-          alt="Logo Serasi"
-          className="h-16 w-auto object-contain"
-        />
+  
+    
+    {/* FILE ONLY PACKAGES */}
+    <section id="detail-file-only" className="bg-white px-6 py-20 md:px-12">
+      <div className="mx-auto max-w-5xl">
 
-        <p className="text-sm tracking-[0.3em]">
-          MAKE IT SERASI
-        </p>
-
-        <div className="flex gap-6 text-sm">
-          <a href="https://instagram.com/serasi_photobooth" target="_blank">
-            Instagram
-          </a>
-
-          <a href="https://wa.me/6282339706925" target="_blank">
-            WhatsApp
-          </a>
+        <div className="mb-12 text-center">
+          <p className="text-[10px] tracking-[0.3em] text-stone-400">
+            DIGITAL EXPERIENCE
+          </p>
+          <h2 className="mt-4 font-serif text-4xl text-stone-900">
+            File Only
+          </h2>
         </div>
 
-        <p className="text-xs text-gray-400">
-          © 2026 Serasi Photobooth. All rights reserved.
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {[
+            { duration: "4 Jam", price: "Rp1.400.000" },
+            { duration: "5 Jam", price: "Rp1.600.000" },
+            { duration: "6 Jam", price: "Rp1.850.000" },
+            { duration: "7 Jam", price: "Rp2.100.000" },
+            { duration: "8 Jam", price: "Rp2.350.000" },
+            { duration: "9 Jam", price: "Rp2.600.000" },
+            { duration: "10 Jam", price: "Rp2.850.000" },
+          ].map((item) => (
+            <div
+              key={item.duration}
+                className={`flex items-center justify-between border border-stone-200 p-5 transition hover:border-stone-500 ${
+                item.duration === "10 Jam"
+                  ? "sm:col-span-2 sm:w-1/2 sm:justify-self-center"
+                  : ""
+              }`}
+              >
+              <div>
+                <p className="text-xs text-stone-400">DURATION</p>
+                <h3 className="mt-1 font-serif text-xl">
+                  {item.duration}
+                </h3>
+                <p className="mt-2 text-sm font-medium text-stone-800">
+                  {item.price}
+                </p>
+              </div>
+
+              <a
+                href={`https://wa.me/6282339706925?text=${encodeURIComponent(
+                  `Halo Serasi Photobooth, saya tertarik dengan paket File Only ${item.duration} dengan harga ${item.price}. Apakah tanggal acara saya masih tersedia?`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-stone-300 px-4 py-3 text-[9px] tracking-widest transition hover:bg-stone-900 hover:text-white"
+              >
+                BOOK NOW
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-8 text-center text-xs text-stone-400">
+          Free transport area Denpasar. Area lainnya akan diinformasikan melalui WhatsApp.
         </p>
+
+      </div>
+    </section>
+
+    
+    {/* PHOTO PRINT PACKAGES */}
+    <section
+      id="detail-photo-print"
+      className="bg-[#f8f8f6] px-6 py-20 md:px-12"
+    >
+      <div className="mx-auto max-w-5xl">
+
+        <div className="mb-12 text-center">
+          <p className="text-[10px] tracking-[0.3em] text-stone-400">
+            PRINTED EXPERIENCE
+          </p>
+
+          <h2 className="mt-4 font-serif text-4xl text-stone-900">
+            Photo Print
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {[
+            { print: "100 Print", duration: "Maks. 4 Jam", price: "Rp2.350.000" },
+            { print: "150 Print", duration: "Maks. 5 Jam", price: "Rp2.800.000" },
+            { print: "200 Print", duration: "Maks. 6 Jam", price: "Rp3.300.000" },
+            { print: "200 Print", duration: "Maks. 7 Jam", price: "Rp3.600.000" },
+            { print: "300 Print", duration: "Maks. 8 Jam", price: "Rp4.250.000" },
+            { print: "300 Print", duration: "Maks. 9 Jam", price: "Rp4.550.000" },
+            { print: "400 Print", duration: "Maks. 10 Jam", price: "Rp5.200.000" },
+          ].map((item) => (
+            <div
+              key={item.duration}
+              className={`flex items-center justify-between border border-stone-200 bg-white p-5 transition hover:border-stone-500 ${
+                item.duration === "Maks. 10 Jam"
+                  ? "sm:col-span-2 sm:w-1/2 sm:justify-self-center"
+                  : ""
+              }`}
+            >
+              <div>
+                <p className="text-xs text-stone-400">{item.print}</p>
+
+                <h3 className="mt-1 font-serif text-xl">
+                  {item.duration}
+                </h3>
+
+                <p className="mt-2 text-sm font-medium text-stone-800">
+                  {item.price}
+                </p>
+              </div>
+
+              <a
+                href={`https://wa.me/6282339706925?text=${encodeURIComponent(
+                  `Halo Serasi Photobooth, saya tertarik dengan paket Photo Print ${item.print}, durasi ${item.duration}, dengan harga ${item.price}. Apakah tanggal acara saya masih tersedia?`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-stone-300 px-4 py-3 text-[9px] tracking-widest transition hover:bg-stone-900 hover:text-white"
+              >
+                BOOK NOW
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-8 text-center text-xs text-stone-400">
+          Free transport area Denpasar. Area lainnya akan diinformasikan melalui WhatsApp.
+        </p>
+
+      </div>
+    </section>
+
+    {/* EDITORIAL GALLERY */}
+    <section id="galeri" className="bg-white px-6 py-14 md:px-12 md:py-20">
+      <div className="mx-auto max-w-7xl">
+
+        <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="text-[10px] tracking-[0.4em] text-stone-400">
+              A COLLECTION OF MOMENTS
+            </p>
+
+            <h2 className="mt-5 font-serif text-5xl text-stone-900 md:text-7xl">
+              Selected Moments.
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-7 text-stone-500">
+            Potongan cerita, senyuman, dan kenangan
+            yang tercipta bersama Serasi Photobooth.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-12">
+          {[
+            { src: "/gallery/serasi-01.jpg", alt: "Momen photobooth Serasi", size: "md:col-span-7", height: "md:h-[520px]" },
+            { src: "/gallery/serasi-02.jpg", alt: "Kenangan bersama Serasi", size: "md:col-span-5", height: "md:h-[520px]" },
+            { src: "/gallery/serasi-03.jpg", alt: "Pengalaman photobooth", size: "md:col-span-5", height: "md:h-[400px]" },
+            { src: "/gallery/serasi-04.jpg", alt: "Momen istimewa bersama Serasi", size: "md:col-span-7", height: "md:h-[400px]" },
+          ].map((item, index) => (
+            <div key={item.src} className={item.size}>
+              <button
+                type="button"
+                onClick={() => setSelectedImage(item.src)}
+                className="group block w-full cursor-zoom-in overflow-hidden"
+                aria-label={`Perbesar foto: ${item.alt}`}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className={`h-[300px] w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.03] ${item.height}`}
+                />
+              </button>
+
+              <div className="mt-4 flex items-center justify-between">
+                <p className="text-[10px] tracking-[0.25em] text-stone-400">
+                  SERASI MOMENTS
+                </p>
+                <p className="text-[10px] tracking-widest text-stone-400">
+                  0{index + 1}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 text-center">
+          <p className="text-[10px] tracking-[0.35em] text-stone-400">
+            EVERY MOMENT HAS A STORY
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    {/* LIGHTBOX */}
+    {selectedImage && (
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-5"
+        onClick={() => setSelectedImage(null)}
+      >
+        <button
+          type="button"
+          onClick={() => setSelectedImage(null)}
+          className="absolute right-6 top-6 z-20 text-4xl font-light text-white hover:text-stone-300"
+          aria-label="Tutup foto"
+        >
+          ×
+        </button>
+
+        <img
+          src={selectedImage}
+          alt="Foto galeri Serasi"
+          className="relative z-10 max-h-[85vh] max-w-full object-contain"
+          onClick={(e) => e.stopPropagation()}
+        />
+      </div>
+    )}
+
+    {/* ABOUT SERASI */}
+    <section
+      id="tentang"
+      className="bg-[#faf9f7] px-6 py-14 md:px-12 md:py-20"
+    >
+      <div className="mx-auto max-w-7xl">
+
+        <div className="grid gap-12 md:grid-cols-2 md:gap-24">
+
+          <div>
+            <p className="text-[10px] tracking-[0.4em] text-stone-400">
+              ABOUT SERASI
+            </p>
+
+            <h2 className="mt-8 font-serif text-5xl leading-[1.15] text-stone-900 md:text-7xl">
+              Creating
+              <br />
+              Moments That
+              <br />
+              Last Forever.
+            </h2>
+          </div>
+
+          <div className="flex flex-col justify-center border-t border-stone-300 pt-8 md:border-t-0 md:border-l md:pl-16 md:pt-0">
+
+            <p className="text-base leading-8 text-stone-700">
+              Serasi Photobooth percaya bahwa setiap momen
+              memiliki cerita yang layak dikenang.
+            </p>
+
+            <p className="mt-6 text-sm leading-8 text-stone-500 md:text-base">
+              Kami menghadirkan pengalaman photobooth untuk
+              berbagai perayaan, mulai dari wedding, engagement,
+              birthday, hingga corporate event.
+            </p>
+
+            <p className="mt-6 text-sm leading-8 text-stone-500 md:text-base">
+              Dengan sentuhan sederhana dan pelayanan yang
+              personal, kami ingin menjadi bagian dari setiap
+              cerita indah yang Anda ciptakan.
+            </p>
+
+            <p className="mt-12 text-[10px] tracking-[0.3em] text-stone-400">
+              MAKE IT SERASI.
+            </p>
+
+          </div>
+        </div>
+
+        <div className="mt-20 border-t border-stone-200 pt-6">
+          <p className="text-center font-serif text-xl italic text-stone-400 md:text-2xl">
+            Every celebration deserves to be remembered.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    {/* BOOKING SECTION */}
+    <section
+      id="booking"
+      className="bg-[#faf9f7] px-6 py-14 md:px-12 md:py-20"
+    >
+      <div className="mx-auto max-w-7xl">
+
+        <div className="grid gap-14 md:grid-cols-2 md:gap-24">
+
+          <div className="md:sticky md:top-24 md:self-start">
+            <p className="text-[10px] tracking-[0.4em] text-stone-400">
+              RESERVATION
+            </p>
+
+            <h2 className="mt-8 font-serif text-5xl leading-tight text-stone-900 md:text-7xl">
+              Let's Plan
+              <br />
+              Your Event.
+            </h2>
+
+            <p className="mt-8 max-w-md text-sm leading-8 text-stone-500">
+              Setiap perayaan memiliki cerita tersendiri.
+              Ceritakan rencana acara Anda kepada kami,
+              dan biarkan Serasi menjadi bagian dari
+              momen istimewa tersebut.
+            </p>
+
+            <div className="mt-12 border-t border-stone-300 pt-6">
+              <p className="text-[10px] tracking-[0.3em] text-stone-400">
+                MAKE IT SERASI.
+              </p>
+            </div>
+          </div>
+
+          <div className="border border-stone-200 bg-white p-6 md:p-10">
+
+            <div className="mb-9">
+              <p className="text-[10px] tracking-[0.3em] text-stone-400">
+                BOOKING DETAILS
+              </p>
+              <h3 className="mt-3 font-serif text-2xl text-stone-900">
+                Tell Us About Your Event.
+              </h3>
+            </div>
+
+            <form onSubmit={handleBooking} className="space-y-7">
+
+              <div>
+                <label className="mb-2 block text-xs text-stone-500">
+                  Nama Lengkap
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={booking.nama}
+                  onChange={(e) =>
+                    setBooking({ ...booking, nama: e.target.value })
+                  }
+                  className="w-full border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-stone-900"
+                  placeholder="Nama Anda"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs text-stone-500">
+                  Nomor WhatsApp
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={booking.whatsapp}
+                  onChange={(e) =>
+                    setBooking({ ...booking, whatsapp: e.target.value })
+                  }
+                  className="w-full border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-stone-900"
+                  placeholder="08xxxxxxxxxx"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs text-stone-500">
+                  Jenis Acara
+                </label>
+                <select
+                  required
+                  value={booking.jenisAcara}
+                  onChange={(e) =>
+                    setBooking({ ...booking, jenisAcara: e.target.value })
+                  }
+                  className="w-full border-b border-stone-300 bg-white py-3 text-sm outline-none focus:border-stone-900"
+                >
+                  <option value="">Pilih jenis acara</option>
+                  <option value="Wedding">Wedding</option>
+                  <option value="Engagement">Engagement</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Corporate Event">Corporate Event</option>
+                  <option value="Graduation">Graduation</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs text-stone-500">
+                  Tanggal Acara
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={booking.tanggal}
+                  onChange={(e) =>
+                    setBooking({ ...booking, tanggal: e.target.value })
+                  }
+                  className="w-full border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-stone-900"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs text-stone-500">
+                  Lokasi Acara
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={booking.lokasi}
+                  onChange={(e) =>
+                    setBooking({ ...booking, lokasi: e.target.value })
+                  }
+                  className="w-full border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-stone-900"
+                  placeholder="Lokasi acara"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs text-stone-500">
+                  Pilihan Paket
+                </label>
+                <select
+                  required
+                  value={booking.paket}
+                  onChange={(e) =>
+                    setBooking({ ...booking, paket: e.target.value })
+                  }
+                  className="w-full border-b border-stone-300 bg-white py-3 text-sm outline-none focus:border-stone-900"
+                >
+                  <option value="">Pilih paket</option>
+                  <option value="File Only">File Only</option>
+                  <option value="Photo Print">Photo Print</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs text-stone-500">
+                  Catatan Tambahan (Opsional)
+                </label>
+                <textarea
+                  rows={3}
+                  value={booking.catatan}
+                  onChange={(e) =>
+                    setBooking({ ...booking, catatan: e.target.value })
+                  }
+                  className="w-full resize-none border-b border-stone-300 bg-transparent py-3 text-sm outline-none focus:border-stone-900"
+                  placeholder="Tuliskan kebutuhan tambahan Anda"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-stone-900 px-8 py-5 text-[10px] tracking-[0.3em] text-white transition duration-300 hover:bg-stone-700"
+              >
+                SEND BOOKING REQUEST →
+              </button>
+
+              <p className="text-center text-[10px] leading-6 text-stone-400">
+                Your booking request will be sent directly to our WhatsApp.
+              </p>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    
+     
+    {/* FOOTER */}
+    <footer className="bg-[#f8f8f6] px-6 pb-8 pt-16 md:px-12 md:pt-20">
+      <div className="mx-auto max-w-7xl">
+
+        <div className="grid gap-12 border-b border-stone-200 pb-12 md:grid-cols-3">
+
+          {/* BRAND */}
+          <div className="text-center md:text-left">
+            <img
+              src="/logo-serasi.png"
+              alt="Serasi Photobooth"
+              className="mx-auto h-16 w-auto object-contain md:mx-0"
+            />
+
+            <p className="mt-4 text-[10px] tracking-[0.3em] text-stone-400">
+              MAKE IT SERASI.
+            </p>
+
+            <p className="mt-5 text-xs leading-7 text-stone-500">
+              Creating beautiful memories through
+              every celebration.
+            </p>
+          </div>
+
+          {/* NAVIGATION */}
+          <div className="text-center">
+            <p className="mb-6 text-[10px] tracking-[0.3em] text-stone-400">
+              EXPLORE
+            </p>
+
+            <div className="flex flex-col gap-4 text-[10px] tracking-[0.2em] text-stone-600">
+              <a href="#" className="transition hover:text-stone-400">HOME</a>
+              <a href="#paket" className="transition hover:text-stone-400">PACKAGES</a>
+              <a href="#galeri" className="transition hover:text-stone-400">GALLERY</a>
+              <a href="#tentang" className="transition hover:text-stone-400">ABOUT</a>
+              <a href="#booking" className="transition hover:text-stone-400">BOOKING</a>
+            </div>
+          </div>
+
+          {/* CONTACT */}
+          <div className="text-center md:text-right">
+            <p className="mb-6 text-[10px] tracking-[0.3em] text-stone-400">
+              GET IN TOUCH
+            </p>
+
+            <div className="flex flex-col gap-4 text-xs text-stone-600">
+              <a
+                href="https://www.instagram.com/serasi_photobooth/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-stone-400"
+              >
+                Instagram · @serasi_photobooth
+              </a>
+
+              <a
+                href="https://wa.me/6282339706925"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-stone-400"
+              >
+                WhatsApp · Contact Us
+              </a>
+
+              <p>Denpasar · Bali</p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* COPYRIGHT */}
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-center md:flex-row">
+          <p className="text-[10px] tracking-wider text-stone-400">
+            © 2026 SERASI PHOTOBOOTH. ALL RIGHTS RESERVED.
+          </p>
+
+          <p className="text-[10px] tracking-[0.2em] text-stone-400">
+            MADE WITH CARE · MAKE IT SERASI.
+          </p>
+        </div>
+
       </div>
     </footer>
+
     </main>
   );
 }
